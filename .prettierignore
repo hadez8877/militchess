@@ -1,0 +1,24 @@
+# Deep Directories
+**/dist
+**/node_modules
+**/.vercel
+
+# Directories
+.github
+
+# Files
+pnpm-lock.yaml
+
+# Formatted by Biome
+**/*.json
+**/*.jsonc
+**/*.js
+**/*.ts
+**/*.tsx
+**/*.jsx
+**/*.mjs
+**/*.cjs
+**/*.css
+**/*.code-snippets
+
+CHANGELOG.md

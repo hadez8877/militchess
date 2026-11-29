@@ -1,0 +1,10 @@
+{
+  "extends": ["../../configs/tsconfig.web.json", "$app/tsconfig"],
+  "compilerOptions": {
+    "noEmit": false,
+    "paths": {
+      "~/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*", "vite.config.ts"]
+}

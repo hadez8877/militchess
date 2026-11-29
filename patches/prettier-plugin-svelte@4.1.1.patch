@@ -1,0 +1,23 @@
+diff --git a/plugin.js b/plugin.js
+index 0dce7f8cad2571ffe37609db2b43598dddc3ac0b..59593db4670ef8276ea27d43c80bfa1751040530 100644
+--- a/plugin.js	
++++ b/plugin.js	
+@@ -1304,9 +1304,17 @@ function print(path, options, print) {
+                     return [node.name];
+                 }
+                 const quotes = !isLoneMustacheTag(node.value);
++                const isStaticText =
++                    Array.isArray(node.value) &&
++                    node.value.every((part) => part.type === 'Text');
++                const useSingleQuotes =
++                    options.singleQuote &&
++                    isStaticText &&
++                    !node.value.some((part) => part.data.includes("'"));
++                const quote = useSingleQuotes ? "'" : '"';
+                 const attrNodeValue = printAttributeNodeValue(path, print, quotes, node);
+                 if (quotes) {
+-                    return [node.name, '=', '"', attrNodeValue, '"'];
++                    return [node.name, '=', quote, attrNodeValue, quote];
+                 }
+                 else {
+                     return [node.name, '=', attrNodeValue];

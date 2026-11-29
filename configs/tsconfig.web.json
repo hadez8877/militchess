@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // SvelteKit generates extensionless `./$types` imports that fail under `tsconfig.base.json`'s `nodenext`.
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "rootDirs": ["${configDir}", "${configDir}/.svelte-kit/types"],
+    // Replace `tsconfig.base.json`'s `node` types so `$app/*` resolves without exposing Node globals to browser code.
+    "types": ["$app/types"]
+  }
+}

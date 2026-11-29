@@ -1,0 +1,28 @@
+node_modules/
+/triage/
+/.compiler/
+dist/
+temp/
+*.tsbuildinfo
+.DS_Store
+.vercel
+.netlify
+_site/
+.svelte-kit/
+test-results/
+*.log
+package-lock.json
+.turbo/
+.eslintcache
+.pnpm-store
+.vscode-test/
+.claude
+
+# do not commit .env files except for .env.example
+*.env
+.env.*
+!.env.example
+
+
+# exclude IntelliJ/WebStorm stuff
+.idea
